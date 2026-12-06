@@ -96,6 +96,8 @@ slice4 = titanic_csv.loc[1:21, ["Name"]]
 
 print(slice4)
 
+### CLASS 6 ###
+
 print("\nchanging the values of the first 3 rows")
 titanic_csv.loc[1:3, ["Name"]] = ["Bob", "Thomas", "Jeff"]
 print(titanic_csv.loc[1:3, ["Name"]]) # all changes only change the dataframe, not the actual csv file
@@ -109,3 +111,49 @@ print("\nadding a new column to dataframe")
 titanic_csv["Discounted Fare"] = titanic_csv["Fare"]/2
 
 print(titanic_csv.head())
+
+### CLASS 7 ###
+
+print("\ngetting all names of the columns in the dataframe")
+
+print(titanic_csv.columns)
+
+print("\nchanging name of the columns")
+
+renaming = titanic_csv.rename(columns = {"Fare": "Ticket cost", "Siblings/Spouses Aboard" : "Family Aboard"})
+
+print(renaming)
+
+print("\nputting the values in ascending order of age")
+
+ascending_order = titanic_csv.sort_values(by = "Age", inplace = True) # the by specifies which column you're using
+
+print(titanic_csv[["Age"]])
+
+print("\nchanging the male and female in the sex column to 'm' or 'f'")
+
+change = titanic_csv["Sex"].replace({"male" : "M", "female" : "F"})
+
+print(change)
+
+print("\nfind the average of all the passengers in a particular Pclass")
+
+grouping = titanic_csv.groupby(by = "Pclass")
+
+average = grouping["Age"].mean()
+
+print(average)
+
+print("\ngroup passengers by class and sex and calculate average age and fare")
+
+grouping2 = titanic_csv.groupby(by = ["Pclass", "Sex"])
+
+average2 = grouping2[["Age", "Fare"]].mean()
+
+print(average2)
+
+print("\nprinting all statistical operators")
+
+all_operators = titanic_csv.agg({"Age" : ["mean", "median", "sum", "min", "max"], "Fare" : ["mean", "median", "sum", "min", "max"], "Name" : ["count"]})
+
+print(all_operators)
